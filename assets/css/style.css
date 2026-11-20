@@ -7,9 +7,21 @@
     font-family: "Roboto", sans-serif;
 }
 
+:root {
+    --primary-color: #6D0E07;
+    --btn-primary: #9b3c35;
+    --bg-color1: #F2E9DD;
+    --border-color1: #ccc;
+    --color-black: #211e1b;
+}
+
 /* Header */
 .header {
     width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 999;
 }
 
 .nav-link {
@@ -38,4 +50,148 @@
     .nav-link {
         padding: 5px 20px !important;
     }
+}
+
+/* Banner */
+.banner {
+    width: 100%;
+    min-height: 100vh;
+    background-color: var(--bg-color1);
+}
+
+.banner-left,
+.banner-right {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.banner-left p {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.banner-left h1 {
+    font-size: 70px;
+    font-weight: 700;
+    margin: 30px 0;
+}
+
+.banner-left h6 {
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
+}
+
+.banner-action-btns {
+    margin-top: 30px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.banner-action-btns a {
+    display: inline-block;
+}
+
+.cmn-btns {
+    padding: 12px 20px;
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    border-radius: 30px;
+    border: 1px solid transparent;
+    color: var(--color-black);
+}
+
+.cmn-btns.active {
+    background-color: var(--btn-primary);
+    color: white;
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        background-color: var(--primary-color);
+    }
+}
+
+.cmn-btns.inactive {
+    border: 1px solid var(--border-color1);
+    transition: all 0.3s ease-in-out;
+
+    &:hover {
+        background-color: var(--btn-primary);
+        color: white;
+    }
+}
+
+.banner-img-box img {
+    max-height: 700px;
+    width: 100%;
+    object-fit: cover;
+    object-position: top;
+}
+
+
+@media (max-width : 767px) {
+
+    .banner-left,
+    .banner-right {
+
+        height: auto;
+    }
+
+    .banner-left {
+        padding-top: 150px;
+    }
+
+    .banner-right {
+        padding-top: 50px;
+    }
+}
+
+@media (max-width: 575px) {
+    .banner-left h1 {
+        font-size: 35px;
+        margin: 20px 0;
+    }
+}
+
+@media (min-width: 575px) and (max-width: 767px) {
+    .banner-left h1 {
+        font-size: 55px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 991px) {
+    .banner-left h1 {
+        font-size: 50px;
+    }
+}
+
+/* Category */
+.category 
+{
+    padding: 60px 0;
+}
+
+.section-header 
+{
+    text-align: center;
+}
+
+.section-header h1 
+{
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--color-black);
+}
+
+.section-header h6 
+{
+    font-size: 16px;
+    font-weight: 500;
+    margin: 0;
 }
