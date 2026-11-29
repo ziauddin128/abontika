@@ -436,3 +436,26 @@
     text-decoration: none;
     font-size: 16px;
 }
+
+
+/* About Us */
+.about-us 
+{
+    padding: 180px 0 60px 0;
+    background-image: url('../image/bg1.svg');
+}
+
+.about-us h1 
+{
+    text-align: center;
+    font-size: 50px;
+    font-weight: 600;
+    margin: 0 0 20px 0;
+}
+
+.about-us p 
+{
+    font-size: 18px;
+    margin: 0;
+    line-height: 40px;
+}
