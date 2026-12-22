@@ -2,7 +2,7 @@
 require "config.php";
 
  if (isset($_SESSION['USER_ID']) && $_SESSION['USER_ID'] != "") {
-  echo "<script>window.location.assign('photographs')</script>";
+  echo "<script>window.location.assign('products')</script>";
 } 
 
 ?>
@@ -99,9 +99,8 @@ require "config.php";
             data: $("#login-form").serializeArray(),
             success: function(result) {
               let data = JSON.parse(result);
-
               if (data.success) {
-                window.location.assign('photographs');
+                window.location.assign('products');
               } else {
                 Swal.fire({
                   title: "Login Failed",

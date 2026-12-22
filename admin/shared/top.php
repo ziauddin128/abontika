@@ -64,12 +64,23 @@ $page = basename($_SERVER['PHP_SELF']);
           <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
 
             <li class="nav-item">
-              <a href="photographs" class="nav-link <?php if ($page == "photographs.php" || $page == "add-photograph.php" || $page == "edit-photograph.php") {
+              <a href="categories" class="nav-link <?php if ($page == "categories.php" || $page == "add-category.php" || $page == "edit-category.php") {
                                                       echo "active";
                                                     } ?>">
                 <i class="nav-icon fa-solid fa-flask-vial"></i>
                 <p>
-                  Photographs
+                  Categories
+                </p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="products" class="nav-link <?php if ($page == "products.php" || $page == "add-product.php" || $page == "edit-product.php") {
+                                                      echo "active";
+                                                    } ?>">
+                <i class="nav-icon fa-solid fa-flask-vial"></i>
+                <p>
+                  Products
                 </p>
               </a>
             </li>
