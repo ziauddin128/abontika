@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 22, 2026 at 07:57 PM
+-- Generation Time: Dec 25, 2026 at 08:35 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -57,7 +57,37 @@ CREATE TABLE `categories` (
 --
 
 INSERT INTO `categories` (`id`, `title`, `thumbnail`) VALUES
-(2, 'Category 1', '1797965538_page-1.png');
+(4, 'Category 1', '1798217864_pexels-asep-awaludin-2163665795-39541761.jpg');
+
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `products`
+--
+
+CREATE TABLE `products` (
+  `id` int(11) NOT NULL,
+  `category` int(11) NOT NULL,
+  `title` varchar(255) NOT NULL,
+  `slug` varchar(255) NOT NULL,
+  `price` int(11) DEFAULT NULL,
+  `discount_price` int(11) DEFAULT NULL,
+  `description` text DEFAULT NULL,
+  `thumbnail` varchar(255) NOT NULL,
+  `media_files` longtext DEFAULT NULL,
+  `colors` text DEFAULT NULL,
+  `sizes` text DEFAULT NULL,
+  `created_at` datetime DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `products`
+--
+
+INSERT INTO `products` (`id`, `category`, `title`, `slug`, `price`, `discount_price`, `description`, `thumbnail`, `media_files`, `colors`, `sizes`, `created_at`) VALUES
+(1, 4, 'Placeat rerum commo', 'placeat-rerum-commo', 656, 0, 'Illum deserunt ad e', '1798215978_pexels-cris-balincuacas-2148462576-33669690.jpg', '[\"1798215978_pexels-jack-redgate-333633-2929261.jpg\"]', '[\"Iusto minim voluptat\"]', '[\"\"]', '2026-12-25 17:26:18'),
+(2, 4, 'Title Updated', 'title-updated', 320, 250, 'Hello Description', '1798217048_pexels-konstantin-30013776.jpg', '[\"1798216022_pexels-nurselkayaa-33778644.jpg\",\"1798217060_pexels-sofia-36404430.jpg\"]', '[\"red\",\"green\",\"blue\"]', '[\"32\",\"33\"]', '2026-12-25 17:27:02'),
+(4, 4, 'Et voluptas laudanti', 'et-voluptas-laudanti', 68, 884, 'Soluta officia non i', '1798217943_pexels-konstantin-30013776.jpg', '[\"1798217943_pexels-masi-461420600-15882119.jpg\"]', '[\"Dolor et et vel id\"]', '[\"Accusantium veniam\"]', '2026-12-25 17:59:03');
 
 --
 -- Indexes for dumped tables
@@ -76,6 +106,12 @@ ALTER TABLE `categories`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `products`
+--
+ALTER TABLE `products`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -89,7 +125,13 @@ ALTER TABLE `admin`
 -- AUTO_INCREMENT for table `categories`
 --
 ALTER TABLE `categories`
-  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `products`
+--
+ALTER TABLE `products`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

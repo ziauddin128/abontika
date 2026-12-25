@@ -43,72 +43,28 @@ require "top.php";
         </div>
 
         <div class="row">
-            <div class="col-sm-6 col-md-4 col-lg-3">
-                <a href="#" class="category-item">
-                    <div class="category-img">
-                        <div class="category-dark-overlay"></div>
-                        <img src="assets/image/category1.jpg" alt="">
+            <?php
+            //get category
+            $get_category_sql = "SELECT * FROM categories";
+            $get_category_result = mysqli_query($conn, $get_category_sql);
+            if (mysqli_num_rows($get_category_result) > 0) {
+                while ($category = mysqli_fetch_assoc($get_category_result)) {
+            ?>
+                    <div class="col-sm-6 col-md-4 col-lg-3">
+                        <a href="products?category=<?php echo $category['id']; ?>" class="category-item">
+                            <div class="category-img">
+                                <div class="category-dark-overlay"></div>
+                                <img src="admin/storage/<?php echo $category['thumbnail']; ?>" alt="">
+                            </div>
+                            <div class="category-title">
+                                <h1><?php echo $category['title']; ?></h1>
+                            </div>
+                        </a>
                     </div>
-                    <div class="category-title">
-                        <h1>Category 1</h1>
-                        <h6>100 Designs</h6>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-sm-6 col-md-4 col-lg-3">
-                <a href="#" class="category-item">
-                    <div class="category-img">
-                        <div class="category-dark-overlay"></div>
-                        <img src="assets/image/category2.jpg" alt="">
-                    </div>
-                    <div class="category-title">
-                        <h1>Category 1</h1>
-                        <h6>100 Designs</h6>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-sm-6 col-md-4 col-lg-3">
-                <a href="#" class="category-item">
-                    <div class="category-img">
-                        <div class="category-dark-overlay"></div>
-                        <img src="https://www.khacha.com.bd/wp-content/uploads/2026/03/SON07126-300x450.jpeg"
-                            alt="">
-                    </div>
-                    <div class="category-title">
-                        <h1>Category 1</h1>
-                        <h6>100 Designs</h6>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-sm-6 col-md-4 col-lg-3">
-                <a href="#" class="category-item">
-                    <div class="category-img">
-                        <div class="category-dark-overlay"></div>
-                        <img src="https://www.khacha.com.bd/wp-content/uploads/2026/02/629223632_25606696922335670_1727144331896199295_n-300x450.jpg"
-                            alt="">
-                    </div>
-                    <div class="category-title">
-                        <h1>Category 1</h1>
-                        <h6>100 Designs</h6>
-                    </div>
-                </a>
-            </div>
-
-            <div class="col-sm-6 col-md-4 col-lg-3">
-                <a href="#" class="category-item">
-                    <div class="category-img">
-                        <div class="category-dark-overlay"></div>
-                        <img src="assets/image/category1.jpg" alt="">
-                    </div>
-                    <div class="category-title">
-                        <h1>Category 1</h1>
-                        <h6>100 Designs</h6>
-                    </div>
-                </a>
-            </div>
+            <?php
+                }
+            }
+            ?>
         </div>
     </div>
 </section>
@@ -123,130 +79,58 @@ require "top.php";
 
         <div class="products-era">
             <div class="row">
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="product-item">
-                        <div class="product-img">
-                            <div class="product-img-main">
-                                <img src="assets/image/product1.jpg" alt="" />
-                            </div>
-                            <div class="product-img-hidden d-none">
-                                <img src="assets/image/product2.jpg" alt="" />
-                            </div>
-                        </div>
-                        <div class="product-det">
-                            <h1>Meghdoot | Block Printed Sharee</h1>
-                            <h2>
-                                <span class="product-discount">৳ 3,000</span>
-                                <span class="product-price">৳ 2,500</span>
-                            </h2>
 
-                            <div class="banner-action-btns">
-                                <a href="#" class="cmn-btns active">Order Now</a>
-                                <a href="#" class="cmn-btns inactive">More Details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+                <?php
+                $home_product_sql = "SELECT * FROM `products` ORDER BY id DESC LIMIT 6";
+                $home_product_res = mysqli_query($conn, $home_product_sql);
+                if (mysqli_num_rows($home_product_res) > 0) {
+                    while ($product = mysqli_fetch_assoc($home_product_res)) {
+                ?>
+                        <div class="col-6 col-md-4 col-lg-3">
+                            <div class="product-item">
+                                <div class="product-img">
+                                    <div class="product-img-main">
+                                        <img src="admin/storage/<?php echo $product['thumbnail']; ?>" alt="" />
+                                    </div>
+                                    <div class="product-img-hidden d-none">
+                                        <img src="admin/storage/<?php echo $product['thumbnail']; ?>" alt="" />
+                                    </div>
+                                </div>
+                                <div class="product-det">
+                                    <h1><?php echo $product['title']; ?></h1>
+                                    <h2>
+                                        <?php
+                                        if ($product['discount_price'] > 0) {
+                                        ?>
+                                            <span class="product-discount" style="text-decoration: line-through;">
+                                                ৳ <?= htmlspecialchars($product['price']) ?>
+                                            </span>
 
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="product-item">
-                        <div class="product-img">
-                            <div class="product-img-main">
-                                <img src="assets/image/product1.jpg" alt="" />
-                            </div>
-                            <div class="product-img-hidden d-none">
-                                <img src="assets/image/product2.jpg" alt="" />
+                                            <span class="product-price">
+                                                ৳ <?= htmlspecialchars($product['discount_price']) ?>
+                                            </span>
+                                        <?php
+                                        } else {
+                                        ?>
+                                            <span class="product-price">
+                                                ৳ <?= htmlspecialchars($product['price']) ?>
+                                            </span>
+                                        <?php
+                                        }
+                                        ?>
+                                    </h2>
+                                    <div class="banner-action-btns">
+                                        <a href="#" class="cmn-btns active">Order Now</a>
+                                        <a href="product?slug=<?= $product['slug'] ?>" class="cmn-btns inactive">More Details</a>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="product-det">
-                            <h1>Meghdoot | Block Printed Sharee</h1>
-                            <h2>
-                                <span class="product-discount">৳ 3,000</span>
-                                <span class="product-price">৳ 2,500</span>
-                            </h2>
+                <?php
+                    }
+                }
+                ?>
 
-                            <div class="banner-action-btns">
-                                <a href="#" class="cmn-btns active">Order Now</a>
-                                <a href="#" class="cmn-btns inactive">More Details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="product-item">
-                        <div class="product-img">
-                            <div class="product-img-main">
-                                <img src="assets/image/product1.jpg" alt="" />
-                            </div>
-                            <div class="product-img-hidden d-none">
-                                <img src="assets/image/product2.jpg" alt="" />
-                            </div>
-                        </div>
-                        <div class="product-det">
-                            <h1>Meghdoot | Block Printed Sharee</h1>
-                            <h2>
-                                <span class="product-discount">৳ 3,000</span>
-                                <span class="product-price">৳ 2,500</span>
-                            </h2>
-
-                            <div class="banner-action-btns">
-                                <a href="#" class="cmn-btns active">Order Now</a>
-                                <a href="#" class="cmn-btns inactive">More Details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="product-item">
-                        <div class="product-img">
-                            <div class="product-img-main">
-                                <img src="assets/image/product1.jpg" alt="" />
-                            </div>
-                            <div class="product-img-hidden d-none">
-                                <img src="assets/image/product2.jpg" alt="" />
-                            </div>
-                        </div>
-                        <div class="product-det">
-                            <h1>Meghdoot | Block Printed Sharee</h1>
-                            <h2>
-                                <span class="product-discount">৳ 3,000</span>
-                                <span class="product-price">৳ 2,500</span>
-                            </h2>
-
-                            <div class="banner-action-btns">
-                                <a href="#" class="cmn-btns active">Order Now</a>
-                                <a href="#" class="cmn-btns inactive">More Details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-6 col-md-4 col-lg-3">
-                    <div class="product-item">
-                        <div class="product-img">
-                            <div class="product-img-main">
-                                <img src="assets/image/product1.jpg" alt="" />
-                            </div>
-                            <div class="product-img-hidden d-none">
-                                <img src="assets/image/product2.jpg" alt="" />
-                            </div>
-                        </div>
-                        <div class="product-det">
-                            <h1>Meghdoot | Block Printed Sharee</h1>
-                            <h2>
-                                <span class="product-discount">৳ 3,000</span>
-                                <span class="product-price">৳ 2,500</span>
-                            </h2>
-
-                            <div class="banner-action-btns">
-                                <a href="#" class="cmn-btns active">Order Now</a>
-                                <a href="#" class="cmn-btns inactive">More Details</a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
             </div>
         </div>
     </div>

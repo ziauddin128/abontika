@@ -2,13 +2,13 @@
 require "shared/top.php";
 
 if (!isset($_GET['id']) || $_GET['id'] == "") {
-  redirect('photographs');
+  redirect('products');
 }
 
 $id = $_GET['id'];
 
-// get peptides details
-$sql = "SELECT * FROM `photographs` WHERE `id` = ?";
+// get product details
+$sql = "SELECT * FROM `products` WHERE `id` = ?";
 $res = $conn->prepare($sql);
 $res->bind_Param('i', $id);
 $res->execute();
@@ -16,18 +16,12 @@ $result = $res->get_result();
 if ($result->num_rows > 0) {
   $row = $result->fetch_assoc();
 } else {
-  redirect('photographs');
+  redirect('products');
 }
 
-
-// Fetch Year
-$fetch_year_sql = "SELECT * FROM `years` ORDER BY `id` DESC";
-$fetch_year_res = mysqli_query($conn, $fetch_year_sql);
-
-
-// Fetch Location
-$fetch_location_sql = "SELECT * FROM `locations` ORDER BY `id` DESC";
-$fetch_location_res = mysqli_query($conn, $fetch_location_sql);
+// Fetch Category
+$fetch_category_sql = "SELECT * FROM `categories` ORDER BY `id` ASC";
+$fetch_category_res = mysqli_query($conn, $fetch_category_sql);
 
 
 ?>
@@ -36,7 +30,7 @@ $fetch_location_res = mysqli_query($conn, $fetch_location_sql);
   <div class="container-fluid">
     <div class="row mb-2">
       <div class="col-sm-6">
-        <h1>Edit Photograph</h1>
+        <h1>Edit Product</h1>
       </div>
     </div>
   </div>
@@ -54,73 +48,73 @@ $fetch_location_res = mysqli_query($conn, $fetch_location_sql);
 
             <div class="card-body">
               <div class="row">
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label>Year</label>
-                    <?php
-                    if (mysqli_num_rows($fetch_year_res) > 0) {
-                    ?>
-                      <select class="form-control" name="year" id="select-year" required style="cursor: pointer;">
-                        <option value="">Select year</option>
-                        <option value="new-year">Enter a new year</option>
-                        <?php
-                        while ($fetch_year_row = mysqli_fetch_assoc($fetch_year_res)) {
-                        ?>
-                          <option <?php if ($row['year'] == $fetch_year_row['year']) {
-                                    echo "selected";
-                                  } ?> value="<?= $fetch_year_row['year'] ?>"><?= $fetch_year_row['year'] ?></option>
-                        <?php
-                        }
-                        ?>
-                      </select>
-                      <input type="text" class="form-control d-none" id="select-year-input" placeholder="Enter year">
-                    <?php
-                    }
-                    ?>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label>Date</label>
-                    <input type="date" name="date" value="<?= $row['date'] ?>" class="form-control" required>
-                  </div>
-                </div>
-                <div class="col-md-6">
-                  <div class="form-group">
-                    <label>Location</label>
 
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Category</label>
                     <?php
-                    if (mysqli_num_rows($fetch_location_res) > 0) {
+                    if (mysqli_num_rows($fetch_category_res) > 0) {
                     ?>
-                      <select class="form-control" name="location" id="select-location" required style="cursor: pointer;">
-                        <option value="">Select location</option>
-                        <option value="new-location">Enter a new location</option>
+                      <select class="form-control" name="category" id="select-category" required style="cursor: pointer;">
+                        <option value="">Select category</option>
                         <?php
-                        while ($fetch_location_row = mysqli_fetch_assoc($fetch_location_res)) {
+                        while ($fetch_category_row = mysqli_fetch_assoc($fetch_category_res)) {
                         ?>
-                          <option <?php if ($fetch_location_row['location'] == $row['location']) {
-                                    echo "selected";
-                                  } ?> value="<?= $fetch_location_row['location'] ?>"><?= $fetch_location_row['location'] ?></option>
+                          <option <?php echo ($fetch_category_row['id'] == $row['category']) ? 'selected' : ''; ?> value="<?= $fetch_category_row['id'] ?>"><?= $fetch_category_row['title'] ?></option>
                         <?php
                         }
                         ?>
                       </select>
-                      <input type="text" class="form-control d-none" id="select-location-input" placeholder="Enter Location">
+                    <?php
+                    } else {
+                    ?>
+                      <br>
+                      please add a category first. <a href="add-category">Click here</a> to add category.
                     <?php
                     }
                     ?>
                   </div>
                 </div>
+
                 <div class="col-md-6">
                   <div class="form-group">
-                    <label>Location Coordinate</label>
-                    <input type="text" name="coordinate" value="<?= $row['coordinate'] ?>" class="form-control" placeholder="Enter Coordinate">
+                    <label>Title</label>
+                    <input type="text" name="title" value="<?= $row['title'] ?>" class="form-control" placeholder="Enter Title" required>
                   </div>
                 </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Price</label>
+                    <input type="number" name="price" required class="form-control" value="<?= $row['price'] ?>" placeholder="Enter Price">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Discount Price</label>
+                    <input type="number" name="discount_price" value="<?= $row['discount_price'] ?>" class="form-control" placeholder="Enter Discount Price">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Colors</label>
+                    <input type="text" name="colors" value="<?= htmlspecialchars(implode(', ', json_decode($row['colors'] ?? '[]', true) ?: [])) ?>" class="form-control" placeholder="Example: Red, Blue, Green">
+                  </div>
+                </div>
+
+                <div class="col-md-6">
+                  <div class="form-group">
+                    <label>Size</label>
+                    <input type="text" name="sizes" value="<?= htmlspecialchars(implode(', ', json_decode($row['sizes'] ?? '[]', true) ?: [])) ?>" class="form-control" placeholder="Example: S, M, L, 34, 36">
+                  </div>
+                </div>
+
                 <div class="col-md-12">
                   <div class="form-group">
                     <label>Description</label>
-                    <textarea name="description" class="form-control" placeholder="Write Description" rows="5"><?= $row['description'] ?></textarea>
+                    <textarea name="description" required class="form-control" placeholder="Write Description" rows="5"><?= $row['description'] ?></textarea>
                   </div>
                 </div>
 
@@ -136,7 +130,7 @@ $fetch_location_res = mysqli_query($conn, $fetch_location_sql);
                 </div>
 
                 <div class="col-md-12">
-                  <h3 class="text-primary my-3">Photographs</h3>
+                  <h3 class="text-primary my-3">Product Images</h3>
 
                   <?php
                   if (!empty($row['media_files'])) {
@@ -234,33 +228,6 @@ require "shared/footer.php";
     btn.closest('.media-file-wrapper').remove();
   }
 
-  // Select Year Dropdown manage
-  $("#select-year").on("change", function() {
-    let val = $(this).val();
-    if (val === "new-year") {
-      $(this).hide().removeAttr("name").prop("required", false);
-
-      $("#select-year-input")
-        .removeClass("d-none")
-        .attr("name", "year")
-        .prop("required", true)
-        .focus();
-    }
-  })
-
-  // Select Location Dropdown manage
-  $("#select-location").on("change", function() {
-    let val = $(this).val();
-    if (val === "new-location") {
-      $(this).hide().removeAttr("name").prop("required", false);
-
-      $("#select-location-input")
-        .removeClass("d-none")
-        .attr("name", "location")
-        .prop("required", true)
-        .focus();
-    }
-  })
 
   // Update Form
   $("#data-form").submit(function(e) {
@@ -268,7 +235,7 @@ require "shared/footer.php";
 
     let formData = new FormData(this);
     $.ajax({
-      url: "api/edit-photograph.php",
+      url: "api/edit-product.php",
       type: "POST",
       data: formData,
       processData: false,

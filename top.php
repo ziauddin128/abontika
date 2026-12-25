@@ -1,3 +1,9 @@
+<?php 
+require "admin/config.php";
+require "admin/api/function.php";
+?>
+
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -11,6 +17,7 @@
         crossorigin="anonymous" referrerpolicy="no-referrer">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/css/bootstrap.min.css" rel="stylesheet"
         integrity="sha384-yEPZ7jP9S0QKiUQ0m3jjsO4ProIW7wvR9gXkI7JOGa2XVsw53Yke2bsdkBbjmmiX" crossorigin="anonymous">
+        <script src="https://code.jquery.com/jquery-3.8.0.min.js" integrity="sha256-Qsm+tn0R947bY3ltDZv7B00PwaILR61y/Lf7Dz3Gpv4=" crossorigin="anonymous"></script>
 </head>
 
 <body>
@@ -20,7 +27,7 @@
         <div class="container">
             <nav class="navbar navbar-expand-lg">
                 <div class="container-fluid px-0">
-                    <a class="navbar-brand" href="#">
+                    <a class="navbar-brand" href="index">
                         <img src="assets/image/logo.png" alt="Logo" class="logo">
                     </a>
                     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
@@ -30,16 +37,13 @@
                     <div class="collapse navbar-collapse" id="navbarNav">
                         <ul class="navbar-nav ms-auto">
                             <li class="nav-item">
-                                <a class="nav-link active" aria-current="page" href="#">Home</a>
+                                <a class="nav-link active" aria-current="page" href="index">Home</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">Shop</a>
+                                <a class="nav-link" href="products">Products</a>
                             </li>
                             <li class="nav-item">
-                                <a class="nav-link" href="#">New Arrival</a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link" href="#">About Us</a>
+                                <a class="nav-link" href="about-us">About Us</a>
                             </li>
                         </ul>
                     </div>

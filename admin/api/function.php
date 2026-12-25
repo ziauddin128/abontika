@@ -20,3 +20,17 @@ function uploadFile($file, $folder = "storage")
 
     return null;
 }
+
+function generateSlug($string)
+{
+    // Convert to lowercase
+    $slug = strtolower($string);
+
+    // Replace spaces and special characters with hyphens
+    $slug = preg_replace('/[^a-z0-9]+/', '-', $slug);
+
+    // Remove leading and trailing hyphens
+    $slug = trim($slug, '-');
+
+    return $slug;
+}

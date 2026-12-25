@@ -6,7 +6,7 @@ require "shared/top.php";
   <div class="container-fluid">
     <div class="row mb-2">
       <div class="col-sm-6">
-        <h1>Photographs</h1>
+        <h1>Products</h1>
       </div>
     </div>
   </div>
@@ -21,14 +21,16 @@ require "shared/top.php";
         <div class="card">
           <div class="card-body">
 
-            <a href="add-photograph" class="btn btn-primary mb-3">+ Add Photo</a>
+            <a href="add-product" class="btn btn-primary mb-3">+ Add Product</a>
 
             <table id="example1" class="table table-bordered table-striped">
               <thead>
                 <tr>
                   <th>SL</th>
-                  <th>Location</th>
+                  <th>Category</th>
+                  <th>Title</th>
                   <th>Thumbnail</th>
+                  <th>Price</th>
                   <th>Action</th>
                 </tr>
               </thead>
@@ -52,7 +54,7 @@ require "shared/footer.php";
   // Get data
   function getData() {
     $.ajax({
-      url: "api/get-photographs.php",
+      url: "api/get-products.php",
       type: "GET",
       success: function(res) {
 
@@ -95,7 +97,7 @@ require "shared/footer.php";
     }).then((result) => {
       if (result.isConfirmed) {
         $.ajax({
-          url: "api/delete-photograph.php",
+          url: "api/delete-product.php",
           type: "POST",
           data: {
             id

@@ -67,7 +67,7 @@ $page = basename($_SERVER['PHP_SELF']);
               <a href="categories" class="nav-link <?php if ($page == "categories.php" || $page == "add-category.php" || $page == "edit-category.php") {
                                                       echo "active";
                                                     } ?>">
-                <i class="nav-icon fa-solid fa-flask-vial"></i>
+                <i class="nav-icon fa-solid fa-layer-group"></i>
                 <p>
                   Categories
                 </p>
@@ -78,7 +78,7 @@ $page = basename($_SERVER['PHP_SELF']);
               <a href="products" class="nav-link <?php if ($page == "products.php" || $page == "add-product.php" || $page == "edit-product.php") {
                                                       echo "active";
                                                     } ?>">
-                <i class="nav-icon fa-solid fa-flask-vial"></i>
+                <i class="nav-icon fa-solid fa-box-open"></i>
                 <p>
                   Products
                 </p>

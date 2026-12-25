@@ -9,43 +9,21 @@ if ($id == "") {
     exit;
 }
 
-$year = $_POST['year'];
-$date = $_POST['date'];
-$location = $_POST['location'];
-$coordinate = isset($_POST['coordinate']) ? $_POST['coordinate'] : "";
+$category = $_POST['category'];
+$title = $_POST['title'];
+$slug = generateSlug($title);
+$price = $_POST['price'];
+$discount_price = isset($_POST['discount_price']) ? $_POST['discount_price'] : "";
+
+$colors = isset($_POST['colors']) ? $_POST['colors'] : "";
+$colorsArray = array_map('trim', explode(',', $colors));
+$colorsJson = json_encode($colorsArray);
+
+$sizes = isset($_POST['sizes']) ? $_POST['sizes'] : "";
+$sizesArray = array_map('trim', explode(',', $sizes));
+$sizesJson = json_encode($sizesArray);
+
 $description = isset($_POST['description']) ? $_POST['description'] : "";
-
-
-// Check year & If unique do Insert
-$checkYear = $conn->prepare("SELECT id FROM `years` WHERE year = ?");
-$checkYear->bind_param("s", $year);
-$checkYear->execute();
-$checkYear->store_result();
-
-if ($checkYear->num_rows == 0) {
-    $insertYear = $conn->prepare("INSERT INTO `years` (`year`) VALUES (?)");
-    $insertYear->bind_param("s", $year);
-    $insertYear->execute();
-    $insertYear->close();
-}
-
-$checkYear->close();
-
-
-// Check location & If unique do Insert
-$checkLocation = $conn->prepare("SELECT id FROM `locations` WHERE location = ?");
-$checkLocation->bind_param("s", $location);
-$checkLocation->execute();
-$checkLocation->store_result();
-
-if ($checkLocation->num_rows == 0) {
-    $insertLocation = $conn->prepare("INSERT INTO `locations` (`location`) VALUES (?)");
-    $insertLocation->bind_param("s", $location);
-    $insertLocation->execute();
-    $insertLocation->close();
-}
-
-$checkLocation->close();
 
 // Thumbnail
 $thumbnail = $_POST['old-thumbnail'] ?? "";
@@ -90,21 +68,23 @@ $media_json = json_encode($final_media);
 // =====================
 // UPDATE QUERY
 // =====================
-$sql = "UPDATE `photographs` SET
-    `year`=?, `date`=?,
-    `location`=?, `coordinate`=?,
-    `description`=?, `thumbnail`=?,
+$sql = "UPDATE `products` SET
+    `category`=?,`title`=?, `slug`=?, `price`=?, `discount_price`=?,
+    `colors`=?, `sizes`=?, `description`=?, `thumbnail`=?,
     `media_files`=?
 WHERE id=?";
 
 $stmt = $conn->prepare($sql);
 
 $stmt->bind_param(
-    "sssssssi",
-    $year,
-    $date,
-    $location,
-    $coordinate,
+    "issddsssssi",
+    $category,
+    $title,
+    $slug,
+    $price,
+    $discount_price,
+    $colorsJson,
+    $sizesJson,
     $description,
     $thumbnail,
     $media_json,

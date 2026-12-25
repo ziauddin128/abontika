@@ -4,7 +4,7 @@ require "../config.php";
 
 $id = $_POST['id'];
 
-$stmt = $conn->prepare("SELECT thumbnail, media_files FROM photographs WHERE id = ?");
+$stmt = $conn->prepare("SELECT thumbnail, media_files FROM products WHERE id = ?");
 $stmt->bind_param("i", $id);
 $stmt->execute();
 $result = $stmt->get_result();
@@ -32,7 +32,7 @@ if ($row = $result->fetch_assoc()) {
     }
 
     // delete row from delete
-    $delete = $conn->prepare("DELETE FROM photographs WHERE id = ?");
+    $delete = $conn->prepare("DELETE FROM products WHERE id = ?");
     $delete->bind_param("i", $id);
 
     if ($delete->execute()) {
