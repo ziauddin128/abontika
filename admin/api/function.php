@@ -34,3 +34,5 @@ function generateSlug($string)
 
     return $slug;
 }
+
+ 

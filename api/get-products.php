@@ -139,7 +139,7 @@ while ($row = mysqli_fetch_assoc($result)) {
                 </h2>
 
                 <div class="banner-action-btns">
-                    <a href="#" class="cmn-btns active">Order Now</a>
+                    <a href="javascript:void(0)" data-id="' . $row['id'] . '" class="cmn-btns active whatsapp-order">Order Now</a>
 
                     <a href="product?slug=' . $slug . '" class="cmn-btns inactive">
                         More Details

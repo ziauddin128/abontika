@@ -17,8 +17,8 @@ require "top.php";
                     <h6>যে শাড়িতে মিশে থাকে আপনার নিজের গল্পের মায়া।</h6>
 
                     <div class="banner-action-btns">
-                        <a href="#" class="cmn-btns active">শাড়ির ডিজাইন দেখুন</a>
-                        <a href="#" class="cmn-btns inactive">কালেকশন ঘুরে দেখুন</a>
+                        <!-- <a href="#" class="cmn-btns active">শাড়ির ডিজাইন দেখুন</a> -->
+                        <a href="products" class="cmn-btns active">কালেকশন ঘুরে দেখুন</a>
                     </div>
                 </div>
             </div>
@@ -120,7 +120,7 @@ require "top.php";
                                         ?>
                                     </h2>
                                     <div class="banner-action-btns">
-                                        <a href="#" class="cmn-btns active">Order Now</a>
+                                        <a href="javascript:void(0)" data-id="<?= $product['id'] ?>" class="cmn-btns active whatsapp-order">Order Now</a>
                                         <a href="product?slug=<?= $product['slug'] ?>" class="cmn-btns inactive">More Details</a>
                                     </div>
                                 </div>
@@ -173,3 +173,4 @@ require "top.php";
 <?php
 require "footer.php";
 ?>
+

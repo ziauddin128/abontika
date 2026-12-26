@@ -76,11 +76,22 @@ $page = basename($_SERVER['PHP_SELF']);
 
             <li class="nav-item">
               <a href="products" class="nav-link <?php if ($page == "products.php" || $page == "add-product.php" || $page == "edit-product.php") {
-                                                      echo "active";
-                                                    } ?>">
+                                                    echo "active";
+                                                  } ?>">
                 <i class="nav-icon fa-solid fa-box-open"></i>
                 <p>
                   Products
+                </p>
+              </a>
+            </li>
+
+            <li class="nav-item">
+              <a href="whatsapp-account" class="nav-link <?php if ($page == "whatsapp-account.php") {
+                                                  echo "active";
+                                                } ?>">
+                <i class="nav-icon fa-brands fa-whatsapp"></i>
+                <p>
+                  Whatsapp Account
                 </p>
               </a>
             </li>

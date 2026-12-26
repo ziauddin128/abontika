@@ -46,6 +46,58 @@
         </div>
     </section>
 
+
+    <script>
+        //Whatsapp Order
+        $(document).on('click', '.whatsapp-order', function() {
+
+            let productId = $(this).data('id');
+
+            // Selected Color
+            let selectedColor = $('input[name="color"]:checked').val() || '';
+
+            // Custom Color 
+            let customColor = ($('#custom-color').val() || '').trim();
+
+            let color = customColor || selectedColor;
+
+
+            // Selected Size
+            let selectedSize = $('input[name="size"]:checked').val() || '';
+
+            // Custom Size
+            let customSize = ($('#custom-size').val() || '').trim();
+
+            let size = customSize || selectedSize;
+
+
+            $.ajax({
+                url: 'api/whatsapp-order.php',
+                type: 'POST',
+                dataType: 'json',
+                data: {
+                    product_id: productId,
+                    color: color,
+                    size: size
+                },
+                success: function(response) {
+
+                    if (response.status === 'success') {
+                        window.open(response.whatsapp_url, '_blank');
+                    } else {
+                        alert(response.message);
+                    }
+
+                },
+                error: function(xhr) {
+                    console.log(xhr.responseText);
+                    alert('Something went wrong!');
+                }
+            });
+
+        });
+    </script>
+
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.9/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-WyOxWvTyr1QaMPfiPJSv76iReVthorl5uWlFtZPyK0IEB0hGzo9y5Bp9mYanr8Bu"
         crossorigin="anonymous"></script>

@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Dec 25, 2026 at 08:35 PM
+-- Generation Time: Dec 26, 2026 at 07:08 PM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.0.30
 
@@ -89,6 +89,24 @@ INSERT INTO `products` (`id`, `category`, `title`, `slug`, `price`, `discount_pr
 (2, 4, 'Title Updated', 'title-updated', 320, 250, 'Hello Description', '1798217048_pexels-konstantin-30013776.jpg', '[\"1798216022_pexels-nurselkayaa-33778644.jpg\",\"1798217060_pexels-sofia-36404430.jpg\"]', '[\"red\",\"green\",\"blue\"]', '[\"32\",\"33\"]', '2026-12-25 17:27:02'),
 (4, 4, 'Et voluptas laudanti', 'et-voluptas-laudanti', 68, 884, 'Soluta officia non i', '1798217943_pexels-konstantin-30013776.jpg', '[\"1798217943_pexels-masi-461420600-15882119.jpg\"]', '[\"Dolor et et vel id\"]', '[\"Accusantium veniam\"]', '2026-12-25 17:59:03');
 
+-- --------------------------------------------------------
+
+--
+-- Table structure for table `whatsapp_account`
+--
+
+CREATE TABLE `whatsapp_account` (
+  `id` int(11) NOT NULL,
+  `whatsapp_number` varchar(255) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Dumping data for table `whatsapp_account`
+--
+
+INSERT INTO `whatsapp_account` (`id`, `whatsapp_number`) VALUES
+(1, '01521345038');
+
 --
 -- Indexes for dumped tables
 --
@@ -112,6 +130,12 @@ ALTER TABLE `products`
   ADD PRIMARY KEY (`id`);
 
 --
+-- Indexes for table `whatsapp_account`
+--
+ALTER TABLE `whatsapp_account`
+  ADD PRIMARY KEY (`id`);
+
+--
 -- AUTO_INCREMENT for dumped tables
 --
 
@@ -132,6 +156,12 @@ ALTER TABLE `categories`
 --
 ALTER TABLE `products`
   MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT for table `whatsapp_account`
+--
+ALTER TABLE `whatsapp_account`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
 COMMIT;
 
 /*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;

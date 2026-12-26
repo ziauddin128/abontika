@@ -3,7 +3,6 @@ require "shared/top.php";
 
 $user_id = $_SESSION['USER_ID'];
 
-// get peptides details
 $sql = "SELECT * FROM `admin` WHERE `id` = ?";
 $res = $conn->prepare($sql);
 $res->bind_Param('i', $user_id);
